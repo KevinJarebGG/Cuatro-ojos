@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cuatro Ojos - Gestor de Tareas Jerárquico</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="cuatro-ojos.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="logo">
+        <i class="fas fa-eye"></i>
+        <i class="fas fa-eye"></i>
+        <h1>Cuatro Ojos</h1>
+      </div>
+      <p class="subtitle">Gestor de Tareas Jerárquico</p>
+    </header>
+    
+    <!-- Panel de entrada de tareas -->
+    <section class="card input-section">
+      <h2><i class="fas fa-plus-circle"></i> Nueva Tarea Principal</h2>
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Título de la tarea principal..." />
+        <div class="button-group">
+          <button id="addStartBtn" class="btn btn-primary">
+            <i class="fas fa-arrow-circle-up"></i> Añadir al inicio
+          </button>
+          <button id="addEndBtn" class="btn btn-primary">
+            <i class="fas fa-arrow-circle-down"></i> Añadir al final
+          </button>
+          <button id="removeStartBtn" class="btn btn-danger">
+            <i class="fas fa-trash"></i> Eliminar inicio
+          </button>
+          <button id="removeEndBtn" class="btn btn-danger">
+            <i class="fas fa-trash"></i> Eliminar final
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Búsqueda -->
+    <section class="card search-section">
+      <h2><i class="fas fa-search"></i> Buscar Tareas</h2>
+      <div class="search-group">
+        <div class="search-input-wrapper">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Buscar tarea principal..." />
+        </div>
+        <div class="search-buttons">
+          <button id="searchBtn" class="btn btn-secondary">
+            <i class="fas fa-search"></i> Buscar
+          </button>
+          <button id="clearBtn" class="btn btn-outline">
+            <i class="fas fa-eraser"></i> Limpiar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="card stats-section">
+      <h2><i class="fas fa-chart-bar"></i> Estadísticas</h2>
+      <div class="stats-container">
+        <div class="stat-item">
+          <span class="stat-value" id="totalTasks">0</span>
+          <span class="stat-label">Tareas principales</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="totalSubtasks">0</span>
+          <span class="stat-label">Subtareas totales</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="avgSubtasks">0</span>
+          <span class="stat-label">Subtareas promedio</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lista de tareas -->
+    <section class="card tasks-section">
+      <div class="section-header">
+        <h2><i class="fas fa-tasks"></i> Lista de Tareas</h2>
+        <div class="actions">
+          <button id="collapseAllBtn" class="btn btn-outline">
+            <i class="fas fa-chevron-up"></i> Colapsar todo
+          </button>
+          <button id="expandAllBtn" class="btn btn-outline">
+            <i class="fas fa-chevron-down"></i> Expandir todo
+          </button>
+        </div>
+      </div>
+      <div id="tasksContainer" class="tasks-container">
+        <div class="empty-state" id="emptyState">
+          <i class="fas fa-clipboard-list"></i>
+          <h3>No hay tareas</h3>
+          <p>¡Comienza añadiendo tu primera tarea principal!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© 2023 Cuatro Ojos - Gestor de Tareas Jerárquico</p>
+      <p class="footer-info">Total de tareas en memoria: <span id="memoryCount">0</span></p>
+    </footer>
+  </div>
+
+  <!-- Modal para subtareas -->
+  <div id="subtaskModal" class="modal">
+    <div class="modal-content">
+      <h2><i class="fas fa-plus"></i> Nueva Subtarea</h2>
+      <input type="text" id="subtaskInput" placeholder="Título de la subtarea..." />
+      <div class="modal-buttons">
+        <button id="cancelSubtaskBtn" class="btn btn-outline">Cancelar</button>
+        <button id="saveSubtaskBtn" class="btn btn-primary">Guardar Subtarea</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para editar tarea -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h2><i class="fas fa-edit"></i> Editar Tarea</h2>
+      <input type="text" id="editInput" placeholder="Nuevo título..." />
+      <div class="modal-buttons">
+        <button id="cancelEditBtn" class="btn btn-outline">Cancelar</button>
+        <button id="saveEditBtn" class="btn btn-primary">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cuatro-ojos.js"></script>
+</body>
+</html>
